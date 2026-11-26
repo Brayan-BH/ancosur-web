@@ -28,10 +28,13 @@ function cargarPrecios(): Promise<Map<string, number | null>> {
   return precios;
 }
 
-const soles = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+const enteros = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 });
+const centimos = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
+/** «Desde S/ 224,690» o, con céntimos, «Desde S/ 76,439.41». */
 export function textoPrecioDesde(precio: number): string {
-  return `Desde S/ ${soles.format(precio)}`;
+  const f = Number.isInteger(precio) ? enteros : centimos;
+  return `Desde S/ ${f.format(precio)}`;
 }
 
 /** «Desde S/ 224,690» según el CRM para la página (p. ej. "/neo-rivera"); null mientras carga o si no hay. */
