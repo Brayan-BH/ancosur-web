@@ -1,5 +1,6 @@
 "use client";
 
+import { usePrecioDesdeWeb } from "@/data/precioDesdeWeb";
 import {
   ArrowRightIcon,
   DownloadSimpleIcon,
@@ -358,6 +359,7 @@ const getFriendlyServerError = (
 ========================================================= */
 
 export default function NeoRiveraOverviewSection() {
+  const precioCRM = usePrecioDesdeWeb("/neo-rivera");
   const [isSending, setIsSending] =
     useState(false);
 
@@ -965,7 +967,7 @@ export default function NeoRiveraOverviewSection() {
 
             {!!facts.length && (
               <div className={styles.overviewFacts}>
-                {facts.map((item) => (
+                {facts.map((f) => (f.label === "Precio" && precioCRM ? { ...f, value: precioCRM } : f)).map((item) => (
                   <div
                     key={`${item.label}-${item.value}`}
                     className={

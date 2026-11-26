@@ -1,5 +1,6 @@
 "use client";
 
+import { usePrecioDesdeWeb } from "@/data/precioDesdeWeb";
 import {
   ArrowRightIcon,
   DownloadSimpleIcon,
@@ -100,6 +101,7 @@ const getApiErrorMessage = (
 };
 
 export default function TerrazasConcepcionOverviewSection() {
+  const precioCRM = usePrecioDesdeWeb("/terrazas-concepcion");
   const [isSending, setIsSending] =
     useState(false);
 
@@ -679,7 +681,7 @@ const handleSubmit = async (
             </p>
 
             <div className={styles.overviewFacts}>
-              {facts.map((item) => (
+              {facts.map((f) => (f.label === "Precio" && precioCRM ? { ...f, value: precioCRM } : f)).map((item) => (
                 <article
                   key={`${item.label}-${item.value}`}
                   className={styles.overviewFact}

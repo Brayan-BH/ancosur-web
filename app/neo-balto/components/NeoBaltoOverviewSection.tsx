@@ -1,5 +1,6 @@
 "use client";
 
+import { usePrecioDesdeWeb } from "@/data/precioDesdeWeb";
 import {
   ArrowRightIcon,
   DownloadSimpleIcon,
@@ -358,6 +359,7 @@ const getFriendlyServerError = (
 ========================================================= */
 
 export default function NeoBaltoOverviewSection() {
+  const precioCRM = usePrecioDesdeWeb("/neo-balto");
   const [isSending, setIsSending] =
     useState(false);
 
@@ -980,7 +982,7 @@ export default function NeoBaltoOverviewSection() {
                   styles.overviewFacts
                 }
               >
-                {facts.map((item) => (
+                {facts.map((f) => (f.label === "Precio" && precioCRM ? { ...f, value: precioCRM } : f)).map((item) => (
                   <div
                     key={`${item.label}-${item.value}`}
                     className={

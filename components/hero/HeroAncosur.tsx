@@ -14,6 +14,7 @@ import {
 import HeroSliderControls from "./HeroSliderControls";
 import styles from "./HeroAncosur.module.css";
 import ActionButton from "../buttons/ActionButton";
+import { usePreciosDesdeWeb } from "@/data/precioDesdeWeb";
 
 const AUTO_PLAY_DELAY = 6500;
 const SWIPE_THRESHOLD = 55;
@@ -25,6 +26,7 @@ const slides = [
     location: "Centro Huancayo",
     type: "Desde 54 - 82 m²",
     price: "Desde S/ 226,863",
+    ruta: "/distrito-san-carlos",
     logoImage: "/assets/images/distrito-sancarlos.svg",
     desktopImage: "/assets/projects/sliders/distrito-san-carlos.webp",
     mobileImage:
@@ -36,6 +38,7 @@ const slides = [
     location: "Ribera",
     type: "Desde 57 - 67 m²",
     price: "Desde S/ 229,170",
+    ruta: "/neo-rivera",
     logoImage: "/assets/images/neo-rivera.svg",
     desktopImage: "/assets/projects/sliders/neo-rivera.webp",
     mobileImage: "/assets/projects/sliders/mobile/neo-rivera-mobile.webp",
@@ -46,6 +49,7 @@ const slides = [
     location: "San Carlos",
     type: "Desde 68 - 79 m²",
     price: "Desde S/ 228,755",
+    ruta: "/neo-xport",
     logoImage: "/assets/images/neo-xport.svg",
     desktopImage: "/assets/projects/sliders/neo-xport.webp",
     mobileImage: "/assets/projects/sliders/mobile/neo-xport-mobile.webp",
@@ -56,6 +60,7 @@ const slides = [
     location: "San Carlos",
     type: "Desde 54 - 82 m²",
     price: "Desde S/ 311,292",
+    ruta: "/neo-eterna",
     logoImage: "/assets/images/neo-eterna.svg",
     desktopImage: "/assets/projects/sliders/neo-eterna.webp",
     mobileImage: "/assets/projects/sliders/mobile/neo-eterna-mobile.webp",
@@ -66,6 +71,7 @@ const slides = [
     location: "San Augustin",
     type: "Desde 54 - 82 m²",
     price: "Desde S/ 191,300",
+    ruta: "/neo-balto",
     logoImage: "/assets/images/neo-balto.svg",
     desktopImage: "/assets/projects/sliders/neo-balto.webp",
     mobileImage: "/assets/projects/sliders/mobile/neo-balto-mobile.webp",
@@ -133,6 +139,7 @@ type PointerStart = {
 };
 
 export default function HeroAncosur() {
+  const preciosCRM = usePreciosDesdeWeb();
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState<SlideDirection>("next");
   const [isPaused, setIsPaused] = useState(false);
@@ -343,7 +350,7 @@ export default function HeroAncosur() {
 
           <div className={styles.searchItem}>
             <span>Precio</span>
-            <strong>{activeSlide.price}</strong>
+            <strong>{preciosCRM.get(activeSlide.ruta) ?? activeSlide.price}</strong>
           </div>
 
           <ActionButton

@@ -1,5 +1,6 @@
 "use client";
 
+import { usePrecioDesdeWeb } from "@/data/precioDesdeWeb";
 import {
   ArrowRightIcon,
   DownloadSimpleIcon,
@@ -361,6 +362,7 @@ const getFriendlyServerError = (
 ========================================================= */
 
 export default function NeoOrigenOverviewSection() {
+  const precioCRM = usePrecioDesdeWeb("/neo-origen");
   const [isSending, setIsSending] =
     useState(false);
 
@@ -1006,7 +1008,7 @@ export default function NeoOrigenOverviewSection() {
                   styles.overviewFacts
                 }
               >
-                {facts.map(
+                {facts.map((f) => (f.label === "Precio" && precioCRM ? { ...f, value: precioCRM } : f)).map(
                   (item) => (
                     <div
                       key={`${item.label}-${item.value}`}

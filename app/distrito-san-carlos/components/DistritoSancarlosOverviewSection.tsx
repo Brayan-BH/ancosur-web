@@ -1,5 +1,6 @@
 "use client";
 
+import { usePrecioDesdeWeb } from "@/data/precioDesdeWeb";
 import {
   ArrowRightIcon,
   DownloadSimpleIcon,
@@ -341,6 +342,7 @@ const getFriendlyServerError = (
 };
 
 export default function DistritoSanCarlosOverviewSection() {
+  const precioCRM = usePrecioDesdeWeb("/distrito-san-carlos");
   const [isSending, setIsSending] =
     useState(false);
 
@@ -967,7 +969,7 @@ export default function DistritoSanCarlosOverviewSection() {
                 styles.overviewFacts
               }
             >
-              {facts.map((item) => (
+              {facts.map((f) => (f.label === "Precio" && precioCRM ? { ...f, value: precioCRM } : f)).map((item) => (
                 <div
                   key={`${item.label}-${item.value}`}
                   className={
