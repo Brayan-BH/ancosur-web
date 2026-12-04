@@ -17,7 +17,6 @@ import {
 
 import { type CampoPopup, type PopupWeb, urlAfichePopup } from "@/data/popupWeb";
 import { ProyectosWebAPI } from "@/data/proyectosWeb";
-import { isOptimizableImage } from "@/src/seo";
 import type { ProyectoWeb } from "@/src/types/proyectoWeb";
 
 import { popupStorageKey } from "./CampaignPopupLazy";
@@ -149,8 +148,11 @@ export default function CampaignPopup({
         src: urlAfichePopup(popup.imagen_url),
         width: popup.imagen_ancho || 1081,
         height: popup.imagen_alto || 1351,
-        /* En local la API es una IP privada y Next no la optimiza: se sirve tal cual (ya viene en WEBP). */
-        unoptimized: !isOptimizableImage(urlAfichePopup(popup.imagen_url)),
+        /* El CRM ya entrega el afiche listo (1080 px, WEBP/JPEG).
+           Se sirve tal cual y no pasa por el optimizador de Vercel:
+           cuando este agota su cuota responde 402 y el afiche
+           salía en negro. En local además la API es una IP privada. */
+        unoptimized: true,
       }
     : null;
 
