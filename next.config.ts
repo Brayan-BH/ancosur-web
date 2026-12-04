@@ -10,6 +10,12 @@ const nextConfig: NextConfig = {
 
 
   images: {
+    /* Se sirven los archivos originales, sin el optimizador de
+       Vercel: al agotarse su cuota responde 402 y las imágenes
+       nuevas (CRM, campañas) salían rotas. Las imágenes del
+       sitio ya están en WEBP y a su tamaño final. */
+    unoptimized: true,
+
     formats: [
       "image/avif",
       "image/webp",
