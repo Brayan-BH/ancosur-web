@@ -100,7 +100,7 @@ function SlideImage({
   };
 
   const {
-    props: { srcSet: desktopSrcSet },
+    props: { srcSet: desktopSrcSet, src: desktopSrc },
   } = getImageProps({
     ...common,
     src: slide.desktopImage,
@@ -113,11 +113,15 @@ function SlideImage({
     src: slide.mobileImage,
   });
 
+  /* Con images.unoptimized Next no genera srcSet: si falta,
+     la fuente de escritorio lleva la URL directa. Sin esto el
+     <source> quedaba vacío y escritorio cargaba la imagen de
+     móvil (vertical), que se veía ampliada. */
   return (
     <picture>
       <source
         media="(min-width: 761px)"
-        srcSet={desktopSrcSet}
+        srcSet={desktopSrcSet ?? desktopSrc}
       />
       <img
         {...imageProps}
